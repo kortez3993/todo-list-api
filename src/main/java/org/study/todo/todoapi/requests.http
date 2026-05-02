@@ -1,0 +1,40 @@
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Купить молоко",
+  "description": "В магазине у дома"
+}
+
+### 2. Получить все задачи (GET)
+GET http://localhost:8080/api/tasks
+
+
+### 3. Получить только невыполненные задачи
+GET http://localhost:8080/api/tasks?completed=false
+
+### 4. Получить задачу по id (из ответов взял например id 1)
+GET http://localhost:8080/api/tasks/1
+
+### 5. Обновляем задачу (PUT) — меняем заголовок и статус
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Купить молоко и хлэб",
+  "completed": true
+}
+### 6. Удалить задачу (DELETE)
+DELETE http://localhost:8080/api/tasks/1
+
+### 7. Попытка получить несуществующую задачу (должна вернуть 404)
+### В выводе будет ошибка из пакета exception
+GET http://localhost:8080/api/tasks/999
+
+### 8. Создание задачи без title (ошибка валидации, ждём 400)
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+  "description": "Пустая задача"
+}
